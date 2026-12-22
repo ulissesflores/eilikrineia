@@ -1,5 +1,10 @@
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/brand/banner-es-light.svg">
+  <img src="assets/brand/banner-es-dark.svg" width="100%" alt="eilikrineia, un registro público de compromisos: un agente dice hecho y el registro pide primero la evidencia">
+</picture>
+
 # eilikrineia
 
 **Un registro público de compromisos entre una persona y los agentes de IA que trabajan para ella.**
@@ -8,7 +13,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
 [![Docs: CC BY 4.0](https://img.shields.io/badge/Docs-CC_BY_4.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/tests-unittest_(33_passing)-brightgreen.svg)](tests)
+[![Tests](https://img.shields.io/badge/tests-unittest_(35_passing)-brightgreen.svg)](tests)
 [![Dependencies](https://img.shields.io/badge/dependencies-stdlib_%2B_ssh--keygen-blue.svg)](eilikrineia.py)
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
@@ -29,6 +34,17 @@
 > ni al archivo testigo (ver [Qué está garantizado y qué no](#qué-está-garantizado-y-qué-no)). La versión 1.0.0 tiene
 > un defecto en la raíz de confianza: no use su verificador ni su tarea de auditor
 > ([`.github/SECURITY.md`](.github/SECURITY.md)); use la 1.0.1 o posterior.
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/brand/cards-es-light.svg">
+  <img src="assets/brand/cards-es-dark.svg" width="100%" alt="Cuatro mecanismos y el número de cada uno: 64 caracteres hexadecimales por hash SHA-256 de entrada, 3 roles con claves propias, como máximo 2.000 caracteres por extracto que lee el modelo auditor, 25% de las mediciones automáticas muestreadas">
+</picture>
+
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/demo/verify-light.gif">
+  <img src="assets/demo/verify-dark.gif" width="100%" alt="Terminal: python3 eilikrineia.py verify imprime ok true, 2650 entradas, el hash de la cabeza, ningún problema y la raíz de confianza owner genesis">
+</picture></p>
+<p align="center"><sub>Grabación del terminal de <code>python3 eilikrineia.py verify</code> sobre el registro público, sin claves y sin datos privados (2.650 entradas en la grabación del 22/12/2026; el número crece con el registro). Grabado con vhs desde <code>assets/demo/verify-*.tape</code>; el texto del terminal está en inglés.</sub></p>
 
 ## La palabra
 
@@ -190,6 +206,7 @@ PROTOCOL.md         rules any agent follows to write here
 chain/              one public entry per file: hashes, links, signatures
 keys/               allowed_signers: the public keys of owner, agent and auditor
 stamps/             OpenTimestamps proofs of the head
+assets/             README pictures drawn by code (brand/) and terminal recordings (demo/)
 history/            earlier ledgers (v0, v1) and the frozen script that verifies them
 scripts/            auditor job and macOS installer (separate account, pinned code, deploy key)
 tests/              one test per guarantee above
