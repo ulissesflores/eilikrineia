@@ -1,5 +1,10 @@
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/brand/banner-light.svg">
+  <img src="assets/brand/banner-dark.svg" width="100%" alt="eilikrineia, a public commitment ledger: an agent says done, and the ledger asks for the evidence first">
+</picture>
+
 # eilikrineia
 
 **A public commitment ledger between a person and the AI agents working for them.**
@@ -8,7 +13,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
 [![Docs: CC BY 4.0](https://img.shields.io/badge/Docs-CC_BY_4.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/tests-unittest_(33_passing)-brightgreen.svg)](tests)
+[![Tests](https://img.shields.io/badge/tests-unittest_(35_passing)-brightgreen.svg)](tests)
 [![Dependencies](https://img.shields.io/badge/dependencies-stdlib_%2B_ssh--keygen-blue.svg)](eilikrineia.py)
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
@@ -25,6 +30,17 @@
 > These mechanisms hold only while the agent cannot reach the owner's key, the auditor's account or the witness file
 > (see [What is and isn't guaranteed](#what-is-and-isnt-guaranteed)). Version 1.0.0 has a trust-root defect: do not
 > use its verifier or its auditor job ([`.github/SECURITY.md`](.github/SECURITY.md)); use 1.0.1 or later.
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/brand/cards-light.svg">
+  <img src="assets/brand/cards-dark.svg" width="100%" alt="Four mechanisms and the number behind each: 64 hexadecimal characters per SHA-256 entry hash, 3 roles with their own keys, 2,000 characters at most per excerpt an auditor model reads, 25% of automated measurements sampled">
+</picture>
+
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/demo/verify-light.gif">
+  <img src="assets/demo/verify-dark.gif" width="100%" alt="Terminal: python3 eilikrineia.py verify prints ok true, 2650 entries, the head hash, no problems and trust root owner genesis">
+</picture></p>
+<p align="center"><sub>Terminal recording of <code>python3 eilikrineia.py verify</code> on the public ledger, with no keys and no private data (2,650 entries when recorded on 2026-12-22; the count grows with the ledger). Recorded with vhs from <code>assets/demo/verify-*.tape</code>.</sub></p>
 
 ## The word
 
@@ -182,6 +198,7 @@ PROTOCOL.md         rules any agent follows to write here
 chain/              one public entry per file: hashes, links, signatures
 keys/               allowed_signers: the public keys of owner, agent and auditor
 stamps/             OpenTimestamps proofs of the head
+assets/             README pictures drawn by code (brand/) and terminal recordings (demo/)
 history/            earlier ledgers (v0, v1) and the frozen script that verifies them
 scripts/            auditor job and macOS installer (separate account, pinned code, deploy key)
 tests/              one test per guarantee above

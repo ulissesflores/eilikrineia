@@ -1,5 +1,10 @@
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/brand/banner-he-light.svg">
+  <img src="assets/brand/banner-he-dark.svg" width="100%" alt="eilikrineia, פנקס התחייבויות ציבורי: סוכן אומר בוצע והפנקס דורש קודם את הראיות">
+</picture>
+
 # eilikrineia
 
 **פנקס התחייבויות ציבורי בין אדם לבין סוכני ה-AI שעובדים עבורו.**
@@ -8,7 +13,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](LICENSE)
 [![Docs: CC BY 4.0](https://img.shields.io/badge/Docs-CC_BY_4.0-lightgrey.svg)](LICENSES/CC-BY-4.0.txt)
 [![Python 3.11+](https://img.shields.io/badge/Python-3.11%2B-3776AB.svg?logo=python&logoColor=white)](https://www.python.org/)
-[![Tests](https://img.shields.io/badge/tests-unittest_(33_passing)-brightgreen.svg)](tests)
+[![Tests](https://img.shields.io/badge/tests-unittest_(35_passing)-brightgreen.svg)](tests)
 [![Dependencies](https://img.shields.io/badge/dependencies-stdlib_%2B_ssh--keygen-blue.svg)](eilikrineia.py)
 
 [English](README.md) · [Português](README.pt-BR.md) · [Español](README.es.md) · [Italiano](README.it.md) · [עברית](README.he.md)
@@ -29,6 +34,17 @@
 > מנגנונים אלה תקפים רק כל עוד הסוכן אינו יכול להגיע למפתח של הבעלים, לחשבון של המבקר או לקובץ העד
 > (ראו [מה מובטח ומה לא](#מה-מובטח-ומה-לא)). בגרסה 1.0.0 יש פגם בשורש האמון: אל תשתמשו במאמת שלה או במשימת המבקר
 > שלה ([`.github/SECURITY.md`](.github/SECURITY.md)); השתמשו ב-1.0.1 ומעלה.
+
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/brand/cards-he-light.svg">
+  <img src="assets/brand/cards-he-dark.svg" width="100%" alt="ארבעה מנגנונים והמספר שמאחורי כל אחד: 64 תווים הקסדצימליים בגיבוב SHA-256 של רשומה, 3 תפקידים עם מפתחות משלהם, עד 2,000 תווים בקטע שמודל המבקר קורא, 25% מהמדידות האוטומטיות נדגמות">
+</picture>
+
+<p align="center"><picture>
+  <source media="(prefers-color-scheme: light)" srcset="assets/demo/verify-light.gif">
+  <img src="assets/demo/verify-dark.gif" width="100%" alt="מסוף: python3 eilikrineia.py verify מדפיס ok true, 2650 רשומות, את גיבוב הראש, ללא בעיות ושורש אמון owner genesis">
+</picture></p>
+<p align="center"><sub>הקלטת מסוף של <code>python3 eilikrineia.py verify</code> על הפנקס הציבורי, ללא מפתחות וללא מידע פרטי (2,650 רשומות בהקלטה מ-22.12.2026; המספר גדל עם הפנקס). הוקלט עם vhs מתוך <code>assets/demo/verify-*.tape</code>; הטקסט במסוף באנגלית.</sub></p>
 
 ## המילה
 
@@ -182,6 +198,7 @@ PROTOCOL.md         rules any agent follows to write here
 chain/              one public entry per file: hashes, links, signatures
 keys/               allowed_signers: the public keys of owner, agent and auditor
 stamps/             OpenTimestamps proofs of the head
+assets/             README pictures drawn by code (brand/) and terminal recordings (demo/)
 history/            earlier ledgers (v0, v1) and the frozen script that verifies them
 scripts/            auditor job and macOS installer (separate account, pinned code, deploy key)
 tests/              one test per guarantee above
