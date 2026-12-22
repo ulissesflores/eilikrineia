@@ -37,7 +37,7 @@
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="assets/brand/cards-es-light.svg">
-  <img src="assets/brand/cards-es-dark.svg" width="100%" alt="Cuatro mecanismos y el número de cada uno: 64 caracteres hexadecimales por hash SHA-256 de entrada, 3 roles con claves propias, como máximo 2.000 caracteres por extracto que lee el modelo auditor, 25% de las mediciones automáticas muestreadas">
+  <img src="assets/brand/cards-es-dark.svg" width="100%" alt="Cuatro mecanismos y el número de cada uno: 64 caracteres hexadecimales por hash SHA-256 de entrada, 3 roles con claves propias, como máximo 2.000 caracteres por extracto que lee el modelo auditor, 25 % de las mediciones automáticas muestreadas">
 </picture>
 
 <p align="center"><picture>

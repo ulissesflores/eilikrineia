@@ -160,7 +160,7 @@ LANGS = {
         "sub": "Cadeia de hashes assinada · auditor de outro fornecedor · carimbos de tempo do Bitcoin · só hashes",
         "hero": "caracteres: o máximo que\num modelo auditor lê\nde uma evidência",
         "cards": (
-            ("HEXADECIMAIS POR HASH DE ENTRADA", "SHA-256. Cada entrada leva o hash\nda anterior."),
+            ("CARACTERES HEXADECIMAIS POR HASH", "SHA-256. Cada entrada leva o hash\nda anterior."),
             ("PAPÉIS, CADA UM COM A SUA CHAVE", "Agente, auditor e dono. O dono assina\na raiz e cada troca de chave."),
             (
                 "CARACTERES POR TRECHO",
@@ -178,7 +178,7 @@ LANGS = {
         "sub": "Cadena de hashes firmada · auditor de otro proveedor · sellos de tiempo de Bitcoin · solo hashes",
         "hero": "caracteres: lo máximo que\nun modelo auditor lee\nde una evidencia",
         "cards": (
-            ("HEXADECIMALES POR HASH DE ENTRADA", "SHA-256. Cada entrada lleva el hash\nde la anterior."),
+            ("CARACTERES HEXADECIMALES POR HASH", "SHA-256. Cada entrada lleva el hash\nde la anterior."),
             (
                 "ROLES, CADA UNO CON SU CLAVE",
                 "Agente, auditor y dueño. El dueño\nfirma la raíz y cada cambio de clave.",
@@ -197,7 +197,7 @@ LANGS = {
         "title": ("Un agente dice «fatto».", "Il registro chiede prima l'evidenza."),
         "thesis": "Nulla viene modificato; cambiare posizione è una correzione visibile.",
         "sub": "Catena di hash firmata · auditor di un altro fornitore · marche temporali di Bitcoin · solo hash",
-        "hero": "caratteri: il massimo che un modello\nauditor legge di una\nevidenza",
+        "hero": "caratteri: il massimo che un modello\nauditor legge di\nun’evidenza",
         "cards": (
             ("CARATTERI ESADECIMALI PER HASH", "SHA-256. Ogni voce porta l'hash\ndi quella precedente."),
             (
@@ -206,7 +206,7 @@ LANGS = {
             ),
             (
                 "CARATTERI PER ESTRATTO",
-                "Il massimo che il modello auditor vede di\nun'evidenza. I file grandi vanno per hash.",
+                "Il massimo che il modello auditor vede di\nun'evidenza. Per i file grandi si usa l'hash.",
             ),
             ("MISURE AUTOMATICHE CAMPIONATE", "Le affermazioni al proprietario sono\nsempre verificate da un modello."),
         ),
@@ -220,9 +220,9 @@ LANGS = {
         "sub": "שרשרת גיבוב חתומה · מבקר של ספק אחר · חותמות זמן של ביטקוין · גיבובים בלבד",
         "hero": "תווים: המקסימום שמודל מבקר\nקורא מפריט ראיה\nאחד",
         "cards": (
-            ("תווי הקסדצימליים בגיבוב הרשומה", "הגיבוב הוא SHA-256. כל רשומה\nנושאת את הגיבוב של הקודמת."),
+            ("תווים הקסדצימליים בגיבוב הרשומה", "הגיבוב הוא SHA-256. כל רשומה\nנושאת את הגיבוב של הקודמת."),
             ("תפקידים, לכל אחד מפתח משלו", "סוכן, מבקר ובעלים. הבעלים חותם\nעל השורש ועל כל החלפת מפתח."),
-            ("תווים בקטע", "המקסימום שמודל מבקר רואה מפריט ראיה.\nקבצים גדולים עוברים לפי גיבוב."),
+            ("תווים בקטע", "המקסימום שמודל מבקר רואה מפריט ראיה.\nקבצים גדולים מיוצגים בגיבוב שלהם."),
             ("מהמדידות האוטומטיות נדגמות", "הצהרות לבעלים נבדקות תמיד\nעל ידי מודל."),
         ),
     },
@@ -447,18 +447,20 @@ def banner(lang, theme, t, nums):
     c.rect(0, 312, 1280, 8, fc=t["accent"], ec="none")
     mark(c, t, 64, 268)
     c.text(150, 266, L["kicker"], maxw=700, color=t["muted"], fontsize=13, va="center")
+    hero = nums.get("hero")
+    wide = 820 if hero else 1150
     bold = {"color": t["ink"], "fontsize": 40, "fontweight": "bold"}
-    c.text(64, 206, L["title"][0], maxw=820, **bold)
-    c.text(64, 150, L["title"][1], maxw=820, **bold)
-    c.text(64, 92, L["thesis"], maxw=820, color=t["accent"], fontsize=17)
-    c.text(64, 52, L["sub"].format(**nums["sub"]), maxw=820, color=t["muted"], fontsize=13)
-    hero = nums["hero"]
-    c.box(930, 52, 286, 216, 10, fc=t["card"], ec=t["line"], lw=1)
-    c.text(954, 196, hero["value"], maxw=240, color=t["accent"], fontsize=54, fontweight="bold")
-    c.text(954, 150, L["hero"], maxw=240, color=t["ink"], fontsize=14, va="top")
-    if hero.get("bar") is not None:
-        c.box(954, 72, 238, 14, 4, fc=t["line"], ec="none")
-        c.box(954, 72, max(238 * hero["bar"], 8), 14, 4, fc=t["accent"], ec="none")
+    c.text(64, 206, L["title"][0], maxw=wide, **bold)
+    c.text(64, 150, L["title"][1], maxw=wide, **bold)
+    c.text(64, 92, L["thesis"], maxw=wide, color=t["accent"], fontsize=17)
+    c.text(64, 52, L["sub"].format(**nums["sub"]), maxw=wide, color=t["muted"], fontsize=13)
+    if hero:
+        c.box(930, 52, 286, 216, 10, fc=t["card"], ec=t["line"], lw=1)
+        c.text(954, 196, hero["value"], maxw=240, color=t["accent"], fontsize=54, fontweight="bold")
+        c.text(954, 150, L["hero"], maxw=240, color=t["ink"], fontsize=14, va="top")
+        if hero.get("bar") is not None:
+            c.box(954, 72, 238, 14, 4, fc=t["line"], ec="none")
+            c.box(954, 72, max(238 * hero["bar"], 8), 14, 4, fc=t["accent"], ec="none")
     c.save(stem("banner", lang, theme), t["bg"])
 
 
@@ -502,11 +504,13 @@ def main():
     for lang in LANGS:
         for theme, t in themes().items():
             banner(lang, theme, t, nums_by_lang[lang])
-            cards(lang, theme, t, nums_by_lang[lang])
+            if globals().get("CARDS", True):
+                cards(lang, theme, t, nums_by_lang[lang])
     write_sheet = globals().get("sheet")
     if write_sheet:
         write_sheet()
-    print(f"drew {len(LANGS) * 4} pictures in {OUT}")
+    per_language = 4 if globals().get("CARDS", True) else 2
+    print(f"drew {len(LANGS) * per_language} pictures in {OUT}")
 
 
 if __name__ == "__main__":
