@@ -23,5 +23,14 @@ limit, not a vulnerability. See "Trust boundary of protocol 1" in [`PROTOCOL.md`
 
 ## Reporting a vulnerability
 
-Use GitHub's private vulnerability reporting: the **Security** tab of this repository, then **Report a
-vulnerability**. Do not open a public issue for an unfixed vulnerability.
+Report a vulnerability privately at
+https://github.com/ulissesflores/eilikrineia/security/advisories/new (the **Security** tab, then **Report a
+vulnerability**). Do not open a public issue for an unfixed vulnerability. Please include what you ran, what you
+expected and what happened.
+
+## Disclosure
+
+You can expect an acknowledgement within 14 days and a decision on whether the report is in scope within 30 days. A
+confirmed vulnerability is disclosed in a public security advisory once a fix is published, or after 90 days if no fix is
+possible, crediting the reporter unless they ask otherwise. A ledger entry is never edited or removed to hide a defect:
+it is corrected by a new, dated entry.
