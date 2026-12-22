@@ -48,8 +48,13 @@ https://github.com/ulissesflores/eilikrineia
 
 import importlib.util
 import json
+import logging
 import sys
 from pathlib import Path
+
+import matplotlib
+import matplotlib.pyplot as plt
+from matplotlib.patches import Circle, FancyBboxPatch, Rectangle
 
 REPO = "eilikrineia"
 ACCENT = ("#9A5B00", "#F5A524")
@@ -111,7 +116,7 @@ def numbers(lang):
     }
 
 
-def MARK(c, t, x, y):  # noqa: N802
+def mark(c, t, x, y):
     """Draw the mark: five linked blocks, a hash chain.
 
     Parameters
@@ -225,39 +230,47 @@ LANGS = {
 
 
 # ---------------------------------------------------------------------------------------------
-# Drawing engine (shared by the three repositories; the content above it is the only difference)
+# Drawing engine (shared by the repositories; the content above it is the only difference)
 # ---------------------------------------------------------------------------------------------
-
-import matplotlib  # noqa: E402
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt  # noqa: E402
-from matplotlib.patches import Circle, FancyBboxPatch, Rectangle  # noqa: E402
-
 OUT = Path(__file__).resolve().parent
-ROOT = OUT.parents[1]
-FONTS = globals().get("FONTS", ["DejaVu Sans"])
-plt.rcParams.update({"font.family": FONTS, "svg.fonttype": "path", "svg.hashsalt": REPO})
-THEMES = {
-    "light": {
-        "bg": "#F6F8FA",
-        "ink": "#0B1B2B",
-        "muted": "#5B6B7B",
-        "line": "#D8DEE4",
-        "card": "#FFFFFF",
-        "accent": ACCENT[0],
-        "second": SECOND[0],
-    },
-    "dark": {
-        "bg": "#0D1117",
-        "ink": "#E6EDF3",
-        "muted": "#9BA7B4",
-        "line": "#30363D",
-        "card": "#161B22",
-        "accent": ACCENT[1],
-        "second": SECOND[1],
-    },
-}
+
+
+def themes():
+    """Return the light and dark colour sets, built from the accent colours of this repository.
+
+    Returns
+    -------
+    dict
+        Theme name -> colours.
+    """
+    base = {
+        "light": {
+            "bg": "#F6F8FA",
+            "ink": "#0B1B2B",
+            "muted": "#5B6B7B",
+            "line": "#D8DEE4",
+            "card": "#FFFFFF",
+        },
+        "dark": {
+            "bg": "#0D1117",
+            "ink": "#E6EDF3",
+            "muted": "#9BA7B4",
+            "line": "#30363D",
+            "card": "#161B22",
+        },
+    }
+    for i, name in enumerate(("light", "dark")):
+        base[name]["accent"] = ACCENT[i]
+        base[name]["second"] = SECOND[i]
+    return base
+
+
+def setup():
+    """Fix the backend, the font list and the SVG hash salt, so the output does not vary."""
+    matplotlib.use("Agg")
+    logging.getLogger("matplotlib.font_manager").setLevel(logging.ERROR)
+    fonts = globals().get("FONTS", ["DejaVu Sans"])
+    plt.rcParams.update({"font.family": fonts, "svg.fonttype": "path", "svg.hashsalt": REPO})
 
 
 def localize(value, lang):
@@ -432,7 +445,7 @@ def banner(lang, theme, t, nums):
     L = LANGS[lang]
     c = Canvas(1280, 320, t["bg"], L["rtl"])
     c.rect(0, 312, 1280, 8, fc=t["accent"], ec="none")
-    MARK(c, t, 64, 268)
+    mark(c, t, 64, 268)
     c.text(150, 266, L["kicker"], maxw=700, color=t["muted"], fontsize=13, va="center")
     bold = {"color": t["ink"], "fontsize": 40, "fontweight": "bold"}
     c.text(64, 206, L["title"][0], maxw=820, **bold)
@@ -477,19 +490,22 @@ def cards(lang, theme, t, nums):
         if card.get("bar") is not None:
             c.box(x + 22, 128, w - 44, 10, 3, fc=t["line"], ec="none")
             c.box(x + 22, 128, max((w - 44) * card["bar"], 6), 10, 3, fc=t["accent"], ec="none")
+        note = note.format(**card.get("fmt", {}))
         c.text(x + 22, 108, note, maxw=w - 44, color=t["ink"], fontsize=13, va="top", linespacing=1.4)
     c.save(stem("cards", lang, theme), t["bg"])
 
 
 def main():
     """Draw every banner and every card row, in every language, light and dark."""
+    setup()
     nums_by_lang = {lang: numbers(lang) for lang in LANGS}
     for lang in LANGS:
-        for theme, t in THEMES.items():
+        for theme, t in themes().items():
             banner(lang, theme, t, nums_by_lang[lang])
             cards(lang, theme, t, nums_by_lang[lang])
-    if "sheet" in globals():
-        sheet()
+    write_sheet = globals().get("sheet")
+    if write_sheet:
+        write_sheet()
     print(f"drew {len(LANGS) * 4} pictures in {OUT}")
 
 
